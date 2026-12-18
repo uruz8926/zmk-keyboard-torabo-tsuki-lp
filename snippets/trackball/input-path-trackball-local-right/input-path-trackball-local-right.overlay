@@ -10,10 +10,11 @@
     };
 };
 
+/* dynamic_processor_right ends the chain (it emits the report itself), so it must come last */
 &pointing_listener {
     status = "okay";
     device = <&pointing_device>;
     input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-                        &dynamic_processor_right
-                        &zip_temp_layer 8 175>;
+                        &zip_temp_layer 8 175
+                        &dynamic_processor_right>;
 };
