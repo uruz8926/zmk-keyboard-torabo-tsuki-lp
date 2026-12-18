@@ -17,10 +17,10 @@
         device = <&pointing_device_trackball_right_split>;
         status = "okay";
         /* dynamic_processor_right ends the chain (it emits the report itself), so it must come last.
-         * 2.4GHz only: x1.5 via zip_xy_scaler (BLE path on the right half is unchanged) */
+         * 2.4GHz only: x2.7 via zip_xy_scaler (BLE path on the right half is unchanged) */
         input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
                             &zip_temp_layer 8 175
-                            &zip_xy_scaler 3 2
+                            &zip_xy_scaler 27 10
                             &dynamic_processor_right>;
     };
 };
