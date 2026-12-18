@@ -1,3 +1,0 @@
-name: input-path-trackball-send-from-left
-append:
-  EXTRA_DTC_OVERLAY_FILE: input-path-trackball-send-from-left.overlay
