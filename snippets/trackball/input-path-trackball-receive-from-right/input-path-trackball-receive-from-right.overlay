@@ -16,8 +16,10 @@
         compatible = "zmk,input-listener";
         device = <&pointing_device_trackball_right_split>;
         status = "okay";
+        /* 2.4GHz only: x1.5 (BLE path on the right half is unchanged) */
         input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
                             &dynamic_processor_right
-                        &zip_temp_layer 8 175>;
+                            &zip_xy_scaler 3 2
+                            &zip_temp_layer 8 175>;
     };
 };
