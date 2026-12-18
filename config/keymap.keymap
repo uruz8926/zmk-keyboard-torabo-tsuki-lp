@@ -18,7 +18,8 @@
      *   right: 63 (Left arrow) + 65 (Right arrow)
      */
 
-    nemu_link {
+    /* named nemu_link_mode: the shield / dongle already use /nemu_link for the radio node */
+    nemu_link_mode {
         compatible = "sekigon,nemu-link";
         source-0-switch-positions = <12 24>;
         source-1-switch-positions = <63 65>;
@@ -459,14 +460,8 @@
     };
 };
 
-#ifndef NEMU_LINK_DONGLE
 
-/* keyboard halves only: the dongle gets its own listener in nemu-link-dongle.overlay */
-
-&pointing_listener { input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT) &zip_temp_layer 8 175>; };
-
-#endif
-
+/* auto mouse: &zip_temp_layer 8 175 is appended to the trackball listeners in snippets/trackball/input-path-trackball-{local,receive-from}-right */
 &zip_temp_layer {
     require-prior-idle-ms = <400>;
     excluded-positions = <14 15 16 20 23 26 27 28 33 34 38 47 48 52 53 54 59 60 66 67 70>;

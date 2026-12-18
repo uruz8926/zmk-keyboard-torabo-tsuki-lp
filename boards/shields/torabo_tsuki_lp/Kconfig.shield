@@ -1,3 +1,4 @@
+
 config SHIELD_TORABO_TSUKI_LP_LEFT
     def_bool $(shields_list_contains,torabo_tsuki_lp_left)
 
