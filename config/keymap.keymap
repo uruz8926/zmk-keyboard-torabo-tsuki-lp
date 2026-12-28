@@ -251,6 +251,16 @@
             keep-mods = <(MOD_LALT)>;
         };
 
+        at_a: at_a {
+            compatible = "zmk,behavior-hold-tap";
+            label = "AT_A";
+            bindings = <&kp>, <&alt_a_stab>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "tap-preferred";
+        };
+
         alt_esc_lbkt: alt_esc_lbkt {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
@@ -295,7 +305,7 @@
             bindings = <
 &none             &none                &none                &none             &none         &none                                  &none        &none  &none      &none     &none           &none
 &alt_esc_lbkt     &alt_Q_slbkt         &kp W                &kp E             &kp R         &kp T                                  &kp Y        &kp U  &kp I      &kp O     &kp P           &kp BACKSPACE
-&kp TAB           &alt_a_stab          &kp S                &kp D             &kp F         &kp G  &none        &none              &kp H        &kp J  &kp K      &kp L     &kp MINUS       &none
+&kp TAB           &at_a LEFT_BRACKET 0  &kp S                &kp D             &kp F         &kp G  &none        &none              &kp H        &kp J  &kp K      &kp L     &kp MINUS       &none
 &kp LSHFT         &kp Z                &kp X                &kp C             &kp V         &kp B  &none        &kp LG(LA(SPACE))  &kp N        &kp M  &kp COMMA  &win_dot_sleft  &kp UP_ARROW    &win_slash_sright
 &kp LCTRL         &kp LEFT_GUI         &kp LEFT_ALT         &kp LS(LG(F23))   &lt 1 SPACE   &mo 7  &lt 2 LANG2  &kp LANG1          &lt 6 ENTER  &none  &none      &kp LEFT  &kp DOWN_ARROW  &kp RIGHT
 &msc MOVE_Y(340)  &msc (MOVE_Y(-340))  &msc (MOVE_X(-170))  &msc MOVE_X(170)  &kp LC(HOME)
@@ -305,8 +315,8 @@
         number {
             bindings = <
 &none   &none            &none   &none             &none             &none                                  &none   &none              &none           &none                       &none                       &none
-&trans  &none            &none   &kp LS(NUMBER_1)  &kp LS(NUMBER_2)  &kp LS(NUMBER_3)                       &none   &kp LS(COMMA)      &kp LS(DOT)     &none                       &none                       &trans
-&trans  &kp LEFT_BRACKET &none   &kp LS(NUMBER_4)  &kp LS(NUMBER_5)  &kp LS(NUMBER_6)  &none  &none         &none   &kp LS(NUMBER_8)   &kp LS(NUMBER_9)  &HoT LS(MINUS) MINUS      &HoT LS(EQUAL) EQUAL        &none
+&trans  &HoT LS(NUMBER_1) NUMBER_1  &HoT LS(NUMBER_2) NUMBER_2  &HoT LS(NUMBER_3) NUMBER_3  &HoT LS(NUMBER_4) NUMBER_4  &HoT LS(NUMBER_5) NUMBER_5        &none   &kp LS(COMMA)      &kp LS(DOT)     &none                       &none                       &trans
+&trans  &HoT LS(NUMBER_6) NUMBER_6  &HoT LS(NUMBER_7) NUMBER_7  &HoT LS(NUMBER_8) NUMBER_8  &HoT LS(NUMBER_9) NUMBER_9  &HoT LS(NUMBER_0) NUMBER_0  &none  &none         &none   &kp LS(NUMBER_8)   &kp LS(NUMBER_9)  &HoT LS(MINUS) MINUS      &HoT LS(EQUAL) EQUAL        &none
 &trans  &none            &none   &kp LS(NUMBER_7)  &none             &none             &none  &none         &none   &HoT LS(RBKT) RBKT  &HoT LS(BACKSLASH) BACKSLASH  &HoT LS(SINGLE_QUOTE) SINGLE_QUOTE  &HoT LS(SEMICOLON) SEMICOLON  &none
 &trans  &trans           &trans  &none             &none             &none             &none  &none         &none   &none              &none           &HoT LS(SLASH) SLASH        &HoT LS(INTERNATIONAL_1) INTERNATIONAL_1  &none
 &trans  &trans           &trans  &trans            &trans
