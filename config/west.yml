@@ -53,9 +53,6 @@ manifest:
     - name: zmk-feature-non-lipo-battery-management
       remote: sekigon-gonnoc
       revision: 43fa56fb7d1e065393e926b6caa0ea02cb86eca7 # main
-    - name: zmk-driver-kscan-4-direction-switch
-      remote: sekigon-gonnoc
-      revision: 2329edb80a589fdf4245b4edace0e9c1d3424b83
     - name: zmk-driver-hires-dial
       remote: sekigon-gonnoc
       revision: bfc0e80d0872bf82a71067d89a51ca1af78013e7 # dynamic-setting
